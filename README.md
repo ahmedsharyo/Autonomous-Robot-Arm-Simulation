@@ -22,6 +22,17 @@ python -m pip install -e '.[dev]'
 
 MuJoCo's official Python package supports CPU operation. Offscreen rendering may require a supported macOS graphics context; the recording script uses MuJoCo's renderer and reports any renderer setup error.
 
+## Optional GPU-enhanced rendering
+
+MuJoCo's rigid-body physics and the NumPy/SciPy kinematics and IK remain CPU computations. The optional GPU mode accelerates offscreen visualization only, when the host provides a compatible OpenGL GPU/context. The default is CPU rendering. To use GPU rendering, install the optional extra and select `gpu` under `simulation.rendering.backend` in `configs/default.yaml` (the optional extra uses the same MuJoCo package, so no separate CUDA build is needed):
+
+```bash
+python -m pip install -e '.[gpu]'
+python -m scripts.record_demo
+```
+
+You can override the config for one recording with `python -m scripts.record_demo --backend gpu` or `--backend cpu`. GPU rendering support depends on the host's graphics drivers and display/offscreen context; if initialization fails, switch back to `cpu`. This option does not make simulation stepping or IK run on the GPU.
+
 ## Run
 
 ```bash

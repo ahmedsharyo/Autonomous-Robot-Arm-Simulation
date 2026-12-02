@@ -12,6 +12,7 @@ dependencies = ["mujoco>=3.2", "numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8", 
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+gpu = ["mujoco>=3.2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
